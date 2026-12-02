@@ -42,7 +42,7 @@
     if (mbtn) {
       var hb = d.createElement('button'); hb.type = 'button'; hb.className = 'hlang'; hb.setAttribute('aria-label', TX.langBtn);
       hb.setAttribute('aria-haspopup', 'dialog'); hb.setAttribute('aria-controls', 'mmenu');
-      hb.textContent = { ko: '한국어', en: 'EN', zh: '中文' }[L];
+      hb.textContent = { ko: 'KR', en: 'EN', zh: 'CN' }[L];
       hb.addEventListener('click', function () { mbtn.click(); setTimeout(function () { var c = row.querySelector('[aria-current]') || row.querySelector('a'); if (c) c.focus(); }, 60); });
       mbtn.parentNode.insertBefore(hb, mbtn);
     }
