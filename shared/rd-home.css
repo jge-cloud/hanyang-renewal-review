@@ -117,3 +117,5 @@ html.js .c1.h01 .sc .sm-car>img{transform:none!important}
 .c1 .rdh-ov .rdh-hit rect:hover{fill:rgba(255,255,255,.08)}
 /* 61차: 첫 화면 위쪽(메뉴 자리)도 살짝 어둡게 — 밝은 파도 위 메뉴·언어 글자 잘 보이게 */
 @media(min-width:721px){.c1.h01 .hero::after{background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,0) 160px),linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,.18) 32%,rgba(0,0,0,0) 55%)!important}}
+/* 62차: 성형 부품 흰 칸 '나' — 사진 비율(4:3) 낮은 칸, 초록 상자 가운데 (PC만) */
+@media(min-width:721px){.c1.h01 .sm-parts{align-items:center!important}.c1.h01 .sm-parts ul{height:auto!important;align-self:center}.c1.h01 .sm-parts span{flex:none;aspect-ratio:4/3!important}}

@@ -519,3 +519,6 @@
     window.addEventListener('scroll', function () { if (m.classList.contains('is-open')) set(false); }, { passive: true });
   });
 })();
+
+/* 62차: 묶음 서브메뉴 '나'(두 줄) — 묶음 이름을 그 묶음 첫 페이지 링크로 */
+(function(){var d=document;[].forEach.call(d.querySelectorAll('.tabs-in.has-g .tgrp'),function(g){var sp=g.querySelector('span.tab-g'),a=g.querySelector('.row a');if(!sp||!a)return;var l=d.createElement('a');l.className='tab-g';l.href=a.getAttribute('href');l.textContent=sp.textContent;if(g.querySelector('.row a[aria-current]')){l.className+=' is-g';l.setAttribute('aria-current','true');}sp.parentNode.replaceChild(l,sp);});})();

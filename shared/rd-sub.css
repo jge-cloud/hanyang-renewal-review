@@ -60,3 +60,18 @@
 .c1.is-sub .doc article.page-content>section.sec:first-of-type::before{display:none!important}
 /* 61차: 회사소개 첫 줄(글+작은 사진) — 글을 위쪽에 맞춤, 가운데 정렬로 생기던 큰 흰 여백 없앰 */
 .c1.is-sub .doc .lead-row{align-items:start!important}
+/* 62차: 묶음 서브메뉴 '나' 두 줄 — 윗줄 묶음 이름(지금 묶음은 굵게+초록 밑줄), 아랫줄 연한 회색 띠에 지금 묶음 메뉴만, 선택 메뉴는 흰 칸+굵게 */
+.c1 .tabs .tabs-in.has-g{display:grid!important;grid-template-columns:repeat(8,max-content) 1fr;column-gap:36px;row-gap:0;align-items:end;padding:0!important;background:none!important;flex-wrap:nowrap}
+.c1 .tabs .tabs-in.has-g .tgrp{display:contents!important}
+.c1 .tabs .tabs-in.has-g .tab-g{grid-row:1;display:inline-flex;align-items:center;height:56px;margin:0!important;padding:0!important;font-size:16px!important;font-weight:600!important;letter-spacing:-.01em;color:#8A918C!important;text-decoration:none;border-bottom:2px solid transparent;background:none!important;text-transform:none}
+.c1 .tabs .tabs-in.has-g .tab-g:hover{color:var(--ink)!important}
+.c1 .tabs .tabs-in.has-g .tab-g.is-g{color:var(--ink)!important;font-weight:800!important;border-bottom-color:var(--blue,#0A7A3A)}
+.c1 .tabs .tabs-in.has-g .row{display:none!important}
+.c1 .tabs .tabs-in.has-g .tgrp:has(a[aria-current="page"]) .row{grid-row:2;grid-column:1/-1;display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 calc(-1 * var(--rd-gut))!important;padding:10px var(--rd-gut)!important;background:#F4F5F4!important;border-top:1px solid var(--line,#E1E3E1);border-radius:0!important}
+.c1 .tabs .tabs-in.has-g .row a{min-height:36px!important;margin:0!important;padding:0 14px!important;display:inline-flex;align-items:center;font-size:14.5px!important;font-weight:500!important;color:#5A615D!important;border:1px solid transparent;border-radius:6px;text-decoration:none!important;background:none}
+.c1 .tabs .tabs-in.has-g .row a:hover{color:var(--ink)!important}
+.c1 .tabs .tabs-in.has-g .row a[aria-current="page"]{background:#fff!important;border-color:#D9DDDA;color:var(--ink)!important;font-weight:700!important;text-decoration:none!important}
+.c1 .tabs .tabs-in.has-g .row a::after{display:none!important}
+@media(max-width:720px){.c1 .tabs .tabs-in.has-g{column-gap:24px}.c1 .tabs .tabs-in.has-g .tab-g{height:48px;font-size:15px!important}.c1 .tabs .tabs-in.has-g .row a{padding:0 10px!important;font-size:13.5px!important;min-height:34px!important}}
+.c1 .tabs .tabs-in.has-g a.tab-g::after{content:"";display:block!important;position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent;opacity:1;transform:none}
+.c1 .tabs .tabs-in.has-g a.tab-g.is-g::after{background:var(--blue,#0A7A3A)!important;z-index:1}
