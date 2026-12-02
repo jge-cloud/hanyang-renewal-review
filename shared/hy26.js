@@ -87,6 +87,12 @@
       if (opts && opts.reveal && view) {
         var r = view.getBoundingClientRect();
         if (r.top < 70 || r.top > innerHeight * 0.35) scrollTo({ top: r.top + scrollY - 80, behavior: reduced() ? 'auto' : 'smooth' });
+        /* 63차: 휴대폰처럼 그림이 위에 붙어 있으면, 열린 부품 설명이 그림 밑에 가리지 않게 */
+        if (getComputedStyle(view).position === 'sticky') {
+          var pn = [].filter.call(panels, function (p) { return !p.hidden; })[0];
+          if (pn) setTimeout(function () { var vb = view.getBoundingClientRect().bottom, pr = pn.getBoundingClientRect();
+            if (pr.top < vb + 8 || pr.top > innerHeight - 120) scrollTo({ top: scrollY + pr.top - vb - 56, behavior: reduced() ? 'auto' : 'smooth' }); }, 30);
+        }
       }
     };
     var peek = function (k) { btns.forEach(function (b) { b.classList.toggle('is-peek', b.dataset.k === k && k !== sel); }); show(k); };

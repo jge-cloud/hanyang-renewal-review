@@ -119,3 +119,27 @@ html.js .c1.h01 .sc .sm-car>img{transform:none!important}
 @media(min-width:721px){.c1.h01 .hero::after{background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,0) 160px),linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,.18) 32%,rgba(0,0,0,0) 55%)!important}}
 /* 62차: 성형 부품 흰 칸 '나' — 사진 비율(4:3) 낮은 칸, 초록 상자 가운데 (PC만) */
 @media(min-width:721px){.c1.h01 .sm-parts{align-items:center!important}.c1.h01 .sm-parts ul{height:auto!important;align-self:center}.c1.h01 .sm-parts span{flex:none;aspect-ratio:4/3!important}}
+/* 63차-1: 첫 화면 SCROLL 표시 (아래 가운데) */
+.c1.h01 .rdh-scroll{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;color:rgba(255,255,255,.85)}
+.c1.h01 .rdh-scroll span{font-size:11px;font-weight:600;letter-spacing:.22em;line-height:1}
+.c1.h01 .rdh-scroll i{display:block;width:1px;height:44px;background:rgba(255,255,255,.28);position:relative;overflow:hidden}
+.c1.h01 .rdh-scroll i::after{content:"";position:absolute;left:0;top:-44px;width:1px;height:44px;background:#fff;animation:rdhScroll 2s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes rdhScroll{0%{top:-44px}60%,100%{top:44px}}
+@media (prefers-reduced-motion:reduce){.c1.h01 .rdh-scroll i::after{animation:none;top:0;height:22px}}
+html.reduced .c1.h01 .rdh-scroll i::after{animation:none;top:0;height:22px}
+@media (max-width:720px){.c1.h01 .rdh-scroll{bottom:18px;gap:8px}.c1.h01 .rdh-scroll i{height:32px}}
+/* 63차-2: 배합 구역 — 가운데 정렬 대신 위쪽부터 (제목과 목록 첫 줄을 같은 높이에) */
+@media (min-width:1081px){
+ .c1.h01 section.types{align-items:flex-start!important;padding:96px 0 80px!important}
+ .c1.h01 .ty-grid{align-items:start!important}
+}
+
+/* 63차 검토 반영: 첫 화면 소개 글이 오른쪽 '제품 알아보기'와 겹치지 않게 */
+@media(min-width:721px){.c1.h01 .hero-copy .lead{max-width:calc(100vw - 2 * var(--rd-gut) - 300px)!important}}
+/* 장면이 세로로 쌓이는 화면(1080px 이하, 움직임 줄이기)에서는 장면 버튼 숨김 — 차례대로 보이므로 필요 없음 */
+@media(max-width:1080px){.c1.h01 .sc-steps{display:none!important}}
+html.reduced .c1.h01 .sc-steps{display:none!important}
+.c1.h01 .rdh-cards b,.c1.h01 .groups b{text-wrap:pretty}
+/* 63차 국문 검토 반영: 721~1599px 에서는 SCROLL 을 작게·더 아래로 (소개 글과 띄움), '콘셉트 사진' 오른쪽 여백 = 80px 규칙 */
+@media(min-width:721px) and (max-width:1599px){.c1.h01 .rdh-scroll{bottom:14px;gap:7px}.c1.h01 .rdh-scroll i{height:26px}.c1.h01 .rdh-scroll i::after{height:26px;top:-26px}}
+.c1.h01 .hero-note{right:var(--rd-gut)!important}

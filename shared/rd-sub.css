@@ -22,7 +22,6 @@
 .c1.is-sub .ly.film{background:#F3F4F3!important;outline-color:#DCDEDC!important}
 .c1.is-sub .ly.paper{background:repeating-linear-gradient(90deg,#ECEDEC 0 6px,#E3E4E3 6px 12px)!important}
 .c1.is-sub .pflow-ol>li.pf-in{background:#F8F8F8!important}
-.c1.is-sub .pflow-ol>li.pf-out{background:#F3F4F3!important}
 .c1.is-sub .mat-box,.c1.is-sub .ring-wrap,.c1.is-sub .ring-item,.c1.is-sub .cycle-wrap{background-color:#F4F5F4!important}
 .c1.is-sub .esg-panel{background:#F4F5F4!important}
 .c1.is-sub .cr-menu a:hover,.c1.is-sub .cr-menu a:focus-visible,.c1.is-sub .cr-menu a.is-cur{background:#F3F4F3!important}
@@ -75,3 +74,28 @@
 @media(max-width:720px){.c1 .tabs .tabs-in.has-g{column-gap:24px}.c1 .tabs .tabs-in.has-g .tab-g{height:48px;font-size:15px!important}.c1 .tabs .tabs-in.has-g .row a{padding:0 10px!important;font-size:13.5px!important;min-height:34px!important}}
 .c1 .tabs .tabs-in.has-g a.tab-g::after{content:"";display:block!important;position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent;opacity:1;transform:none}
 .c1 .tabs .tabs-in.has-g a.tab-g.is-g::after{background:var(--blue,#0A7A3A)!important;z-index:1}
+
+/* 63차 검토 반영 */
+/* 사업현황 '부품' 결과 칸: 진한 초록 바탕 복구(흰 글씨가 안 보였음) */
+.c1.is-sub .pflow-ol>li.pf-out{background:var(--navy,#08301E)!important;border-color:var(--navy,#08301E)!important}
+/* 휴대폰 표: 2칸짜리 표는 화면 폭에 맞춤(3칸 이상만 옆으로 넘김) */
+@media(max-width:720px){.c1 .table-scroll[role=region] .data-table:not(:has(tr>:nth-child(3))){min-width:0!important}.c1 .table-scroll[role=region] .data-table:not(:has(tr>:nth-child(3))) :is(td,th){min-width:0!important}}
+/* 영·중문 안쪽 탭(page-tabs) 아래 간격 = 다른 페이지와 같게 */
+.c1.is-sub .doc article.page-content.i18n>nav.page-tabs+*{margin-top:36px!important}
+@media(max-width:720px){.c1.is-sub .doc article.page-content.i18n>nav.page-tabs+*{margin-top:12px!important}
+ .c1.is-sub nav.page-tabs{flex-wrap:wrap!important;overflow:visible!important;row-gap:4px}}
+/* 긴 영어 단어가 중간에서 끊기지 않게 (ESG 카드 제목 등) */
+.c1 .esg2-hd h3{word-break:keep-all!important;overflow-wrap:normal!important;hyphens:manual}
+/* 숫자 '11' 이 '1 1' 로 벌어지던 것 */
+.c1 h3 .num{letter-spacing:0!important}
+/* 글 끝 한 글자만 다음 줄로 넘어가는 것 줄이기 */
+.c1 :is(h2,h3,h4,b,.pf-help,p){text-wrap:pretty}
+/* 63차 국문 검토 반영 */
+/* 두 줄 탭: 윗줄 묶음 이름이 눌리게 (예전 규칙 pointer-events:none 해제) */
+.c1 .tabs .tabs-in.has-g a.tab-g{pointer-events:auto!important;cursor:pointer}
+.c1 .tabs .tabs-in.has-g a.tab-g:focus-visible{outline:2px solid var(--blue,#0A7A3A);outline-offset:4px}
+/* 721~900px 두 줄 탭 아랫줄 한 개만 넘어가는 것 줄이기 */
+@media(min-width:721px) and (max-width:900px){.c1 .tabs .tabs-in.has-g .row a{padding:0 9px!important}}
+/* 사업현황 결과 칸(진한 초록) 글씨는 흰색 */
+.c1.is-sub .pflow-ol>li.pf-out :is(b,strong,span,small,.pf-en,.pf-tag,.flow-no,.pf-help){color:#fff!important}
+.c1.is-sub .pflow-ol>li.pf-out :is(small,.pf-help,.pf-en){color:rgba(255,255,255,.78)!important}

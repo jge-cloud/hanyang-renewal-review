@@ -36,7 +36,7 @@
   var util = d.querySelector('.site-header .util'), dlg = d.getElementById('mmenu'), mbtn = d.querySelector('.site-header .menu-btn');
   if (util && dlg) {
     var row = d.createElement('nav'); row.className = 'mm-lang'; row.setAttribute('aria-label', TX.lang);
-    row.innerHTML = '<p>' + TX.lang + ' · Language · 语言</p>';
+    row.innerHTML = '<p>' + ['언어', 'Language', '语言'].join(' · ') + '</p>';
     [].forEach.call(util.querySelectorAll('a'), function (a) { row.appendChild(a.cloneNode(true)); });
     var top = dlg.querySelector('.top'); top.parentNode.insertBefore(row, top.nextSibling);
     if (mbtn) {

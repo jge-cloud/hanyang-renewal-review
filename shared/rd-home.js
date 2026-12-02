@@ -79,3 +79,10 @@
   });
   select(btns[0]);
 })();
+
+/* 63차: 첫 화면 아래 가운데 SCROLL 표시 (꾸밈, 화면읽기 제외) */
+(function () {
+  var h = document.querySelector('.c1.h01 .hero'); if (!h || h.querySelector('.rdh-scroll')) return;
+  var e = document.createElement('div'); e.className = 'rdh-scroll'; e.setAttribute('aria-hidden', 'true');
+  e.innerHTML = '<span>SCROLL</span><i></i>'; h.appendChild(e);
+})();
