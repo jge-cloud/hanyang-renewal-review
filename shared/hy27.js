@@ -36,13 +36,13 @@
   var util = d.querySelector('.site-header .util'), dlg = d.getElementById('mmenu'), mbtn = d.querySelector('.site-header .menu-btn');
   if (util && dlg) {
     var row = d.createElement('nav'); row.className = 'mm-lang'; row.setAttribute('aria-label', TX.lang);
-    row.innerHTML = '<p>' + ['언어', 'Language', '语言'].join(' · ') + '</p>';
+    row.innerHTML = '<p>' + TX.lang + ' · Language · 语言</p>';
     [].forEach.call(util.querySelectorAll('a'), function (a) { row.appendChild(a.cloneNode(true)); });
     var top = dlg.querySelector('.top'); top.parentNode.insertBefore(row, top.nextSibling);
     if (mbtn) {
       var hb = d.createElement('button'); hb.type = 'button'; hb.className = 'hlang'; hb.setAttribute('aria-label', TX.langBtn);
       hb.setAttribute('aria-haspopup', 'dialog'); hb.setAttribute('aria-controls', 'mmenu');
-      hb.textContent = { ko: 'KR', en: 'EN', zh: 'CN' }[L];
+      hb.textContent = { ko: '한국어', en: 'EN', zh: '中文' }[L];
       hb.addEventListener('click', function () { mbtn.click(); setTimeout(function () { var c = row.querySelector('[aria-current]') || row.querySelector('a'); if (c) c.focus(); }, 60); });
       mbtn.parentNode.insertBefore(hb, mbtn);
     }
@@ -519,6 +519,3 @@
     window.addEventListener('scroll', function () { if (m.classList.contains('is-open')) set(false); }, { passive: true });
   });
 })();
-
-/* 62차: 묶음 서브메뉴 '나'(두 줄) — 묶음 이름을 그 묶음 첫 페이지 링크로 */
-(function(){var d=document;[].forEach.call(d.querySelectorAll('.tabs-in.has-g .tgrp'),function(g){var sp=g.querySelector('span.tab-g'),a=g.querySelector('.row a');if(!sp||!a)return;var l=d.createElement('a');l.className='tab-g';l.href=a.getAttribute('href');l.textContent=sp.textContent;if(g.querySelector('.row a[aria-current]')){l.className+=' is-g';l.setAttribute('aria-current','true');}sp.parentNode.replaceChild(l,sp);});})();
