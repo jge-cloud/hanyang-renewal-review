@@ -56,3 +56,7 @@
 .c1.is-sub .doc article.page-content>h3.sub-point:first-child,.c1.is-sub .doc article.page-content>*:first-child>h3.sub-point:first-child{padding-top:0!important}
 /* 영·중문 본문: 소제목 바로 아래는 국문 .sec-head 와 같은 간격(24px) */
 .c1.is-sub .doc .i18n h3.sub-point+*{margin-top:24px!important}
+/* 61차: 탭 바로 아래 첫 구역의 회색 구분선 없앰 (제품 적용 등) */
+.c1.is-sub .doc article.page-content>section.sec:first-of-type::before{display:none!important}
+/* 61차: 회사소개 첫 줄(글+작은 사진) — 글을 위쪽에 맞춤, 가운데 정렬로 생기던 큰 흰 여백 없앰 */
+.c1.is-sub .doc .lead-row{align-items:start!important}

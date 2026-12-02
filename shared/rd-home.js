@@ -70,5 +70,12 @@
       e.preventDefault(); var t = btns[(i + n + btns.length) % btns.length]; t.focus(); select(t);
     });
   });
+  // 그림 속 부품을 직접 눌러도 선택 (마우스·터치용, 키보드는 위 버튼으로)
+  var hit = mk('g', { 'class': 'rdh-hit' }, svg);
+  btns.forEach(function (b) {
+    var r = BOX[b.dataset.k], h = mk('rect', { rx: 10 }, hit);
+    geo(h, r);
+    h.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); select(b); });
+  });
   select(btns[0]);
 })();

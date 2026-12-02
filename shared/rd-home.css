@@ -112,3 +112,8 @@ html.js .c1.h01 .sc .sm-car>img{transform:none!important}
 /* PC 첫 화면: 아래쪽 살짝 어둡게 → 왼쪽 제목·오른쪽 '제품 알아보기' 잘 보이게 */
 @media(min-width:721px){.c1.h01 .hero::after{background:linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,.18) 32%,rgba(0,0,0,0) 55%)!important}
 .c1.h01 .hero .tlink{font-size:17px!important;font-weight:600}}
+/* 그림 속 부품 누르기 */
+.c1 .rdh-ov .rdh-hit rect{fill:transparent;pointer-events:all;cursor:pointer}
+.c1 .rdh-ov .rdh-hit rect:hover{fill:rgba(255,255,255,.08)}
+/* 61차: 첫 화면 위쪽(메뉴 자리)도 살짝 어둡게 — 밝은 파도 위 메뉴·언어 글자 잘 보이게 */
+@media(min-width:721px){.c1.h01 .hero::after{background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,0) 160px),linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,.18) 32%,rgba(0,0,0,0) 55%)!important}}
